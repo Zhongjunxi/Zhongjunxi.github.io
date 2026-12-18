@@ -39,7 +39,7 @@ h2{font-size:clamp(24px,2.6vw,38px)}
 .result strong{font:700 30px ui-monospace,monospace;margin-left:8px}
 .guide{position:absolute;bottom:max(4%,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);border-radius:18px;padding:12px 21px;min-width:165px;text-align:center;pointer-events:none;font-size:14px;font-weight:650;white-space:nowrap}
 .guide small{display:block;color:#c4d9e7;font-size:12px}.guide span:not(:empty)+small{margin-top:3px}
-.track{height:7px;margin-top:8px;background:#91b5d438;border-radius:8px}.track div{height:100%;width:0;background:#76f1dd;border-radius:8px}
+.track{height:7px;margin-top:8px;background:#91b5d438;border-radius:8px}.track canvas{display:block;width:100%;height:100%;border-radius:inherit}
 @media(max-width:700px){
   header{inset:max(10px,env(safe-area-inset-top)) 10px auto}.brand{gap:5px;font-size:14px;padding-right:9px}.brand small{display:none}
   .scores{gap:6px;padding:9px}.scores span{gap:3px}.scores span+span{padding-left:6px}.scores b{font-size:16px}.header-tools{gap:4px}
@@ -50,3 +50,49 @@ h2{font-size:clamp(24px,2.6vw,38px)}
 @media(max-height:520px) and (min-aspect-ratio:1/1){
   #intro,#end{top:64px;transform:none}#intro{width:48%;padding:12px 16px;max-height:calc(100dvh - 70px);overflow:auto;pointer-events:auto}h1{font-size:40px;margin:4px 0}h1 span{display:inline-block;margin-left:8px}p{font-size:12px}.action{margin-top:8px}
 }
+
+.action .credit-link{background:transparent;border:0;box-shadow:none;color:#dcebf5;padding:10px 8px;font-size:12px;text-decoration:underline;text-underline-offset:3px}
+#credits{background:#152237;color:#ecf6fc;border:1px solid #6b929d;border-radius:16px;padding:22px;width:min(92vw,550px);max-height:86dvh;overflow:auto}
+#credits::backdrop{background:#07111ed9}#credits p,#credits ol{font-size:13px;line-height:1.7}#credits ol{padding-left:24px}
+#credits a{color:#a4e9e4}#credits button{border:1px solid #658d99;background:#244357;padding:8px 16px;border-radius:12px}
+
+#level-banner{
+  position:absolute;top:max(68px,10%,calc(env(safe-area-inset-top) + 55px));left:50%;translate:-50% 0;
+  display:flex;align-items:center;justify-content:center;gap:.5em;width:max-content;max-width:94%;
+  padding:.42em .9em;border-radius:6px 18px;border:1px solid #a9e9e1a6;
+  color:#fff4e5;background:linear-gradient(115deg,#122238ed,#302239dc);
+  -webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);
+  box-shadow:inset 0 1px #fcd9cf40,0 0 14px #58f9e526,0 4px 14px #08122466;
+  font-size:clamp(18px,3vw,34px);line-height:1.15;white-space:nowrap;
+  pointer-events:none;user-select:none;animation:landmark-arrival 1.65s ease-out both
+}
+.level-number{font:700 .57em/1 ui-monospace,monospace;letter-spacing:.09em;color:#9df6df}
+.level-place{font-family:"Songti SC","STSong",serif;font-weight:800;text-shadow:1px 1px #9a5276,0 0 9px #ffa3c54a}
+.level-sparks{position:absolute;inset:0;pointer-events:none}
+.level-sparks i{position:absolute;left:-.32em;top:-.44em;font:normal .56em/1 system-ui;color:#ffdd88;text-shadow:0 0 6px currentColor;animation:landmark-spark .78s ease-out both}
+.level-sparks i:nth-child(2){left:15%;top:92%;animation-delay:.21s;color:#85fff2}
+.level-sparks i:nth-child(3){left:96%;top:77%;animation-delay:.1s}
+.level-sparks i:nth-child(4){left:84%;top:-.65em;animation-delay:.38s;color:#ffd2e6}
+@keyframes landmark-arrival{
+  0%{opacity:0;transform:scale(1.09)}
+  12%,85%{opacity:1;transform:scale(1) translateY(0)}
+  100%{opacity:0;transform:translateY(-13px) scale(.98)}
+}
+@keyframes landmark-spark{
+  0%{opacity:0;transform:scale(.4)}
+  38%{opacity:1;transform:translateY(-2px) scale(1.16)}
+  100%{opacity:0;transform:translateY(-8px) scale(.65)}
+}
+@media(max-height:520px) and (min-width:620px){
+  #level-banner{top:max(12px,env(safe-area-inset-top));font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){
+  #level-banner{animation-name:landmark-fade}
+  .level-sparks{display:none}
+  @keyframes landmark-fade{0%,100%{opacity:0}12%,85%{opacity:1}}
+}
+
+#end:not([hidden]){animation:result-arrival 320ms ease-out both}
+@keyframes result-arrival{from{opacity:0;translate:0 13px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){#end:not([hidden]){animation-name:result-fade}}
+@keyframes result-fade{from{opacity:0}to{opacity:1}}

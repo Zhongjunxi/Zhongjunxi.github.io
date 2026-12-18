@@ -22,19 +22,41 @@
   </header>
   <main data-mode="intro">
     <canvas aria-label="跳岛游戏，长按鼠标、触屏或空格键蓄力"></canvas>
+    <div id="level-banner" role="status" aria-live="polite" aria-atomic="true" hidden>
+      <span class="level-number" lang="en"></span>
+      <span class="level-place"></span>
+      <span class="level-sparks" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i><i>✧</i></span>
+    </div>
     <section class="ticket" id="intro" aria-labelledby="title">
       <div class="copy"><small lang="en">VICTORIA HARBOUR</small>
         <h1 id="title">跳岛日记<span>港岛篇</span></h1>
         <p>长按屏幕或空格键蓄力，松开起跳。<br>连中三次圆心，下一跳向前空翻。</p>
       </div>
-      <div class="action"><button id="play">开始跳岛 <b>↗</b></button></div>
+      <div class="action"><button id="play">开始跳岛 <b>↗</b></button> <button class="credit-link" id="credits-open">摄影署名</button></div>
     </section>
-    <div class="guide" hidden><span id="hint" role="status"></span><small id="tip">近处轻按，远处多蓄一会儿</small><div class="track"><div id="meter"></div></div></div>
+    <div class="guide" hidden><span id="hint" role="status"></span><small id="tip">近处轻按，远处多蓄一会儿</small><div class="track"><canvas id="meter" aria-label="蓄力能量条"></canvas></div></div>
     <section class="ticket" hidden id="end" aria-labelledby="rank">
       <div class="stub"><span>港岛成绩单</span><span>HKU ↗</span></div>
       <div class="copy"><small>本局称号</small><h2 id="rank"></h2><p class="result">本局得分 <strong id="total"></strong></p></div>
       <div class="action"><button id="again">再来一局 <b>↗</b></button></div>
     </section>
   </main>
+  <dialog id="credits" aria-labelledby="credits-title">
+    <h2 id="credits-title">香港摄影署名</h2>
+    <p>照片来自 Wikimedia Commons。游戏按屏幕比例取景并叠加渐变遮罩，各照片沿用所列许可。</p>
+    <ol>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Hong_Kong_skyscrapers_in_a_night_of_typhoon.jpg" target="_blank" rel="noopener">维多利亚港</a> · Wilfredo Rodríguez (Wilfredor) · <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener">CC0</a></li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Skyline_and_Victoria_Harbour_at_dusk,_view_from_Victoria_Peak,_Hong_Kong,_China_-_%E9%A6%99%E6%B8%AF%EF%BC%8C%E4%B8%AD%E5%9B%BD_(16215094838).jpg" target="_blank" rel="noopener">太平山顶</a> · Romain Pontida · <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener">CC BY-SA 2.0</a></li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Mong_Kok_Neon_Signs_Night_(48127904386).jpg" target="_blank" rel="noopener">旺角街头</a> · Benh LIEU SONG from Torcy, France · <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener">CC BY-SA 2.0</a></li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:The_Avenue_of_the_Stars_And_the_Tsim_Sha_Tsui_Promenade..._(19424936394).jpg" target="_blank" rel="noopener">星光大道</a> · Bernard Spragg. NZ from Christchurch, New Zealand · <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener">CC0</a></li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Outdoor_basketball_court_(Unsplash).jpg" target="_blank" rel="noopener">彩虹邨</a> · Steven Wei stevenwei · <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener">CC0</a></li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Monster_Building_courtyard_upward_view_Quarry_Bay_Hong_Kong_2024_dllu.jpg" target="_blank" rel="noopener">怪兽大厦</a> · Daniel Lu (User:dllu) · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Hong_Kong_Observation_Wheel_at_night.JPG" target="_blank" rel="noopener">中环摩天轮</a> · Exploringlife · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Coutyard_of_the_University_of_Hong_Kong_MainBuilding.jpg" target="_blank" rel="noopener">香港大学本部大楼</a> · Adon3465 · <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a></li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Setting_Sun_on_the_Morning_Star_(6821730853).jpg" target="_blank" rel="noopener">天星小轮</a> · Michael Elleray from England, United Kingdom · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a></li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Shek_O_Village_Road_2024.jpg" target="_blank" rel="noopener">石澳村</a> · Tombus20032000 · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+    </ol>
+    <form method="dialog"><button>返回游戏</button></form>
+  </dialog>
   <script src="script.js"></script>
 </body></html>
